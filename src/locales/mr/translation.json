@@ -1,0 +1,39 @@
+{
+  "login": {
+    "title": "परत स्वागत आहे",
+    "subtitle": "BlueCollarConnect मध्ये लॉगिन करा",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "button": "लॉगिन",
+    "noAccount": "तुमचं खाते नाही?",
+    "registerHere": "इथे नोंदणी करा"
+  },
+
+    "register": {
+  "title": "तुमचे खाते तयार करा",
+  "subtitle": "BlueCollarConnect वर साइन अप करा",
+  "fullName": "पूर्ण नाव",
+  "fullNamePlaceholder": "तुमचं पूर्ण नाव टाका",
+  "email": "ईमेल",
+  "password": "पासवर्ड",
+  "confirmPassword": "पासवर्ड पुन्हा टाका",
+  "role": "भूमिका निवडा",
+  "customer": "ग्राहक",
+  "professional": "व्यवसायिक",
+  "button": "नोंदणी करा",
+  "haveAccount": "आधीच खाते आहे?",
+  "loginHere": "लॉगिन करा"
+},
+
+  "language": {
+    "select": "भाषा निवडा"
+  },
+
+  "header": {
+    "about": "आमच्याबद्दल",
+    "contact": "संपर्क",
+    "login": "लॉगिन",
+    "register": "नोंदणी करा"
+  }
+
+}

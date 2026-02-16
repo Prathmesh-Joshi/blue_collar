@@ -1,0 +1,100 @@
+import React, { useEffect, useRef, useState } from "react";
+
+const Profile = () => {
+  const [location, setLocation] = useState({ lat: null, lng: null, address: "" });
+  const mapRef = useRef(null);
+
+  const GOOGLE_MAPS_API_KEY = "AIzaSyBJ1HqcWqA_kbZ0AmbuhhZZ9mciXu8x62k";
+
+  useEffect(() => {
+    if (!window.google) {
+      const script = document.createElement("script");
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places,marker`;
+      script.async = true;
+      script.defer = true;
+      script.onload = initAutoLocation;
+      document.body.appendChild(script);
+    } else {
+      initAutoLocation();
+    }
+  }, []);
+
+  const initAutoLocation = () => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const address = await getAddressFromCoords(lat, lng);
+          setLocation({ lat, lng, address });
+          initMap(lat, lng);
+        },
+        (err) => {
+          console.error("Geolocation error:", err);
+          alert("Location permission denied or unavailable.");
+        }
+      );
+    } else {
+      alert("Your browser does not support location services.");
+    }
+  };
+
+  const initMap = (lat, lng) => {
+    if (!mapRef.current) return;
+    const map = new window.google.maps.Map(mapRef.current, {
+      center: { lat, lng },
+      zoom: 15,
+      mapId: "DEMO_MAP_ID", // Optional: for custom styling
+    });
+
+    // Using new Advanced Marker API
+    new window.google.maps.marker.AdvancedMarkerElement({
+      position: { lat, lng },
+      map,
+      title: "You are here",
+    });
+  };
+
+  const getAddressFromCoords = async (lat, lng) => {
+    try {
+      const res = await fetch(
+        `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${GOOGLE_MAPS_API_KEY}`
+      );
+      const data = await res.json();
+      if (data.results?.length) {
+        return data.results[0].formatted_address;
+      }
+      return "Address not found";
+    } catch (err) {
+      console.error(err);
+      return "Error fetching address";
+    }
+  };
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>Profile</h1>
+
+      <div>
+        <p>
+          <strong>Latitude:</strong>{" "}
+          {location.lat !== null ? location.lat.toFixed(6) : "Detecting..."}
+        </p>
+        <p>
+          <strong>Longitude:</strong>{" "}
+          {location.lng !== null ? location.lng.toFixed(6) : "Detecting..."}
+        </p>
+        <p>
+          <strong>Address:</strong> {location.address || "Detecting..."}
+        </p>
+      </div>
+
+      <div
+        ref={mapRef}
+        style={{ width: "100%", height: "400px", marginTop: "20px" }}
+      ></div>
+    </div>
+  );
+};
+
+export default Profile;

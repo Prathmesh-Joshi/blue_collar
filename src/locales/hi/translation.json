@@ -1,0 +1,41 @@
+{
+  "login": {
+    "title": "वापसी पर स्वागत है",
+    "subtitle": "BlueCollarConnect में लॉगिन करें",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "button": "लॉगिन",
+    "noAccount": "क्या आपका खाता नहीं है?",
+    "registerHere": "यहाँ रजिस्टर करें"
+  },
+
+
+  "register": {
+  "title": "अपना खाता बनाएं",
+  "subtitle": "BlueCollarConnect पर साइन अप करें",
+  "fullName": "पूरा नाम",
+  "fullNamePlaceholder": "अपना पूरा नाम दर्ज करें",
+  "email": "ईमेल",
+  "password": "पासवर्ड",
+  "confirmPassword": "पासवर्ड की पुष्टि करें",
+  "role": "भूमिका चुनें",
+  "customer": "ग्राहक",
+  "professional": "प्रोफेशनल",
+  "button": "रजिस्टर करें",
+  "haveAccount": "क्या पहले से खाता है?",
+  "loginHere": "लॉगिन करें"
+},
+
+  "language": {
+    "select": "भाषा चुनें"
+  },
+
+  "header": {
+    "about": "हमारे बारे में",
+    "contact": "संपर्क करें",
+    "login": "लॉग इन करें",
+    "register": "रजिस्टर करें"
+  }
+
+
+}

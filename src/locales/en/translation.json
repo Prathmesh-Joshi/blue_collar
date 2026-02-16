@@ -1,0 +1,39 @@
+{
+  "login": {
+    "title": "Welcome Back",
+    "subtitle": "Login to BlueCollarConnect",
+    "email": "Email",
+    "password": "Password",
+    "button": "Login",
+    "noAccount": "Don't have an account?",
+    "registerHere": "Register here"
+  },
+
+  "register": {
+  "title": "Create Your Account",
+  "subtitle": "Sign up to BlueCollarConnect",
+  "fullName": "Full Name",
+  "fullNamePlaceholder": "Enter your full name",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm Password",
+  "role": "Select Role",
+  "customer": "Customer",
+  "professional": "Worker",
+  "button": "Register",
+  "haveAccount": "Already have an account?",
+  "loginHere": "Login here"
+},
+
+  "language": {
+    "select": "Select Language"
+  },
+
+  "header": {
+    "about": "About Us",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout"
+  }
+}
